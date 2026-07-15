@@ -64,6 +64,9 @@ ol, ul { list-style: none; }
 }
 .site-header__title { font-size: 2rem; letter-spacing: -0.5px; }
 .site-header__title em { font-style: normal; color: var(--color-red); }
+.site-header__home { color: inherit; text-decoration: none; }
+.site-header__home:hover { text-decoration: underline; }
+.site-header__home:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
 .site-header__meta {
   display: flex; flex-direction: column; gap: 2px;
   font-size: 0.8125rem; color: var(--color-brown-light);
@@ -129,6 +132,11 @@ ol, ul { list-style: none; }
 }
 .filter-chip.is-active { background: var(--color-brown); color: var(--color-cream); }
 .filter-chip:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 2px; }
+.filters__view-airline {
+  margin-left: auto; display: inline-flex; align-items: center;
+  text-decoration: none; color: var(--color-brown); font-weight: 600;
+}
+.filters__view-airline:hover { background: var(--color-brown); color: var(--color-cream); }
 
 /* ─── 7. Calendar grid ─── */
 .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
@@ -256,13 +264,6 @@ ol, ul { list-style: none; }
 .calendar__cell__trajectory--down   { color: var(--color-green-ahead); }
 .calendar__cell__trajectory--up     { color: var(--color-red); }
 .calendar__cell__trajectory--stable { color: #999; }
-
-/* ─── 8b. Time-of-day heatmap ─── */
-.timeheat-wrap {
-  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg);
-}
-.timeheat-wrap canvas { width: 100%; display: block; }
-@media (max-width: 768px) { .timeheat-wrap { grid-template-columns: 1fr; } }
 
 /* ─── 9. Chart wraps ─── */
 .chart-wrap { position: relative; aspect-ratio: 16 / 9; }

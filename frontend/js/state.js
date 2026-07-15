@@ -18,7 +18,7 @@ const charts = {
   normProg: null,
 };
 
-// Histogram and timeheat charts are keyed dynamically by route slug (e.g. 'CPH-AMS').
+// Histogram charts are keyed dynamically by route slug (e.g. 'CPH-AMS').
 // They are stored as charts['histogram_CPH-AMS'] etc.
 
 function destroyChart(slot) {

@@ -106,7 +106,6 @@ function renderAll() {
   renderWeekendPairs();
   renderFooterCharts();
   renderAirlineBoxplots();
-  renderTimeheat();
 }
 
 // ───── Boot ────────────────────────────────────────────────────────────────

@@ -54,25 +54,4 @@ function wireFilters() {
     });
     routeContainer.appendChild(chip);
   });
-
-  // Airline filter — chips for every airline in metadata
-  const airlineContainer = $('airline-filter');
-  airlineContainer.innerHTML = '';
-  ensureLabel(airlineContainer, 'Airline');
-  const airlines = (DATA.metadata.airlines || []).slice().sort();
-  airlines.forEach((a) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'filter-chip';
-    chip.style.borderLeft = `8px solid ${airlineColor(a)}`;
-    chip.textContent = a;
-    chip.dataset.airline = a;
-    chip.addEventListener('click', () => {
-      if (state.airlineFilter.has(a)) state.airlineFilter.delete(a);
-      else state.airlineFilter.add(a);
-      chip.classList.toggle('is-active', state.airlineFilter.has(a));
-      renderAll();
-    });
-    airlineContainer.appendChild(chip);
-  });
 }

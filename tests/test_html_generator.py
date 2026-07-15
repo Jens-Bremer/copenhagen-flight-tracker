@@ -332,38 +332,6 @@ def test_time_of_day_matrix_by_airline_breakdown():
     )
 
 
-def test_timeheat_panel_rendered_in_html():
-    """The rendered HTML must contain a timeheat container element and the
-    JS must reference time_of_day_matrix to populate it dynamically.
-
-    The two fixed canvas IDs (timeheat-out / timeheat-back) were replaced in
-    #104 with a single <div id="timeheat-container"> so that the renderer can
-    create one canvas per route for any arbitrary route list.
-    """
-    import re
-
-    index_html, _ = render_html(
-        metadata={}, calendar={}, flights={}, analysis={}, summary={}
-    )
-    all_scripts = re.findall(r"<script[^>]*>(.*?)</script>", index_html, re.S)
-    assert all_scripts
-    app_js = all_scripts[-1]
-
-    # Dynamic container (replaces the old fixed canvas IDs).
-    assert 'id="timeheat-container"' in index_html, (
-        'HTML template must include <div id="timeheat-container"> for dynamic '
-        'per-route heatmap canvases (replaces old id="timeheat-out"/id="timeheat-back")'
-    )
-    # JS must read time_of_day_matrix from the analysis data
-    assert "time_of_day_matrix" in app_js, (
-        "app.js must reference time_of_day_matrix to render the heatmap cells"
-    )
-    # JS must iterate over routes dynamically, not use hardcoded IDs
-    assert "timeheat-container" in app_js, (
-        "app.js must reference timeheat-container to build canvases per route"
-    )
-
-
 def test_build_summary_histogram_bin_width_500_cents():
     rows = load_rows(str(FIXTURE))
     summary = build_summary(rows)
@@ -1211,7 +1179,6 @@ def test_panel_subtitles_present_in_rendered_html():
     assert "each bar is one 5 euro bin" in index_html or "5 euro bin" in index_html
     assert "Cheapest Friday to Sunday" in index_html
     assert "day of week and month" in index_html
-    assert "Cheapest hours to fly" in index_html
 
 
 def test_panel_subtitle_css_in_styles():
@@ -1236,14 +1203,6 @@ def test_cheapness_panel_heading_updated():
         metadata={}, calendar={}, flights={}, analysis={}, summary={}
     )
     assert "Cheapest days and months to fly" in index_html
-
-
-def test_heatmap_heading_updated():
-    """Heatmap panel heading must use 'Prices by departure time'."""
-    index_html, _ = render_html(
-        metadata={}, calendar={}, flights={}, analysis={}, summary={}
-    )
-    assert "Prices by departure time" in index_html
 
 
 # ─── Issue #97: price verdict card ───────────────────────────────────────────
@@ -1851,9 +1810,6 @@ def test_modular_split_produces_functionally_equivalent_js():
     # Core chart field references
     assert "q1_cents" in js, "renderTrends must reference q1_cents from lead_time_curve"
     assert "q3_cents" in js, "renderTrends must reference q3_cents from lead_time_curve"
-    assert "time_of_day_matrix" in js, (
-        "renderTimeheat must reference time_of_day_matrix"
-    )
     assert "Math.round(cents / 100)" in js, (
         "formatPrice must use Math.round(cents / 100)"
     )
@@ -1865,7 +1821,6 @@ def test_modular_split_produces_functionally_equivalent_js():
         "function renderTrends",
         "function renderHistograms",
         "function renderFooterCharts",
-        "function renderTimeheat",
         "function wireFilters",
         "function activeRoutes",
         "function airlinePasses",
@@ -1955,23 +1910,6 @@ def test_histograms_container_in_template_not_fixed_canvases():
     )
     assert 'id="histogram-back"' not in index_html, (
         'Old hardcoded id="histogram-back" canvas must be removed from the template'
-    )
-
-
-def test_timeheat_container_in_template_not_fixed_canvases():
-    """The timeheat section must use a container div, not fixed per-route canvas IDs."""
-    index_html, _ = render_html(
-        metadata={}, calendar={}, flights={}, analysis={}, summary={}
-    )
-    assert 'id="timeheat-container"' in index_html, (
-        'Template must use <div id="timeheat-container"> for dynamic per-route '
-        "heatmap canvases"
-    )
-    assert 'id="timeheat-out"' not in index_html, (
-        'Old hardcoded id="timeheat-out" canvas must be removed from the template'
-    )
-    assert 'id="timeheat-back"' not in index_html, (
-        'Old hardcoded id="timeheat-back" canvas must be removed from the template'
     )
 
 

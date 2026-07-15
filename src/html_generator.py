@@ -28,7 +28,6 @@ from src.insights.drops import DropConfig, build_price_drops
 from src.insights.flight_scatter import build_flight_scatter
 from src.insights.momentum import build_price_momentum
 from src.insights.price_percentile import build_price_percentiles
-from src.insights.price_volatility_index import build_price_volatility_index
 from src.insights.volatility import build_volatility
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
@@ -65,7 +64,6 @@ JS_FILE_ORDER_AIRLINES = [
     "render-price-percentile.js",
     "render-momentum.js",
     "render-price-drops.js",
-    "render-volatility-index.js",
     "render-flight-scatter.js",
 ]
 
@@ -1122,7 +1120,6 @@ def render_html(
     momentum: dict[str, Any] | None = None,
     volatility: dict[str, Any] | None = None,
     price_drops: dict[str, Any] | None = None,
-    price_volatility_index: dict[str, Any] | None = None,
     flight_scatter: dict[str, Any] | None = None,
     inline_data: bool = False,
 ) -> tuple[str, str]:
@@ -1151,8 +1148,6 @@ def render_html(
         volatility = {}
     if price_drops is None:
         price_drops = {}
-    if price_volatility_index is None:
-        price_volatility_index = {}
     if flight_scatter is None:
         flight_scatter = {}
 
@@ -1170,7 +1165,6 @@ def render_html(
             "renderPricePercentile",
             "renderMomentum",
             "renderPriceDrops",
-            "renderVolatilityIndex",
             "renderFlightScatter",
         ],
     )
@@ -1193,7 +1187,6 @@ def render_html(
         data_momentum = _safe_json(momentum)
         data_volatility = _safe_json(volatility)
         data_price_drops = _safe_json(price_drops)
-        data_price_volatility_index = _safe_json(price_volatility_index)
         data_flight_scatter = _safe_json(flight_scatter)
     else:
         data_metadata = ""
@@ -1208,7 +1201,6 @@ def render_html(
         data_momentum = ""
         data_volatility = ""
         data_price_drops = ""
-        data_price_volatility_index = ""
         data_flight_scatter = ""
 
     # Render index.html
@@ -1242,7 +1234,6 @@ def render_html(
         DATA_MOMENTUM=data_momentum,
         DATA_VOLATILITY=data_volatility,
         DATA_PRICE_DROPS=data_price_drops,
-        DATA_PRICE_VOLATILITY_INDEX=data_price_volatility_index,
         DATA_FLIGHT_SCATTER=data_flight_scatter,
         STALE_FLIGHT_DAYS=config.STALE_FLIGHT_DAYS,
     )
@@ -1288,7 +1279,6 @@ def generate(input_path: str, output_path: str, inline_data: bool = False) -> in
     # even on a single scrape day, and the dashed overlay degrades to a thin
     # line at zero std rather than a placeholder.
     volatility = build_volatility(rows, now=now)
-    price_volatility_index = build_price_volatility_index(rows, now=now)
     price_drops = build_price_drops(
         rows, config=drop_cfg, now=now, min_history_days=insights_min_history
     )
@@ -1309,7 +1299,6 @@ def generate(input_path: str, output_path: str, inline_data: bool = False) -> in
             "momentum": momentum,
             "volatility": volatility,
             "price_drops": price_drops,
-            "price_volatility_index": price_volatility_index,
             "flight_scatter": flight_scatter,
         }
         data_json_path = Path(output_path).parent / "data.json"
@@ -1330,7 +1319,6 @@ def generate(input_path: str, output_path: str, inline_data: bool = False) -> in
         momentum=momentum,
         volatility=volatility,
         price_drops=price_drops,
-        price_volatility_index=price_volatility_index,
         flight_scatter=flight_scatter,
         inline_data=inline_data,
     )
