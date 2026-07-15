@@ -14,7 +14,7 @@ const _DOW_LABELS_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const REQUIRED_DOM_IDS = [
   'header-range', 'header-generated', 'footer-generated',
-  'route-toggle', 'airline-filter',
+  'route-toggle',
   'hero-best-time', 'hero-market', 'hero-book-when',
   'cal-prev', 'cal-month-label', 'cal-next',
   'calendar', 'drilldown-panel', 'drilldown-title', 'drilldown-sort', 'drilldown',
@@ -24,7 +24,6 @@ const REQUIRED_DOM_IDS = [
   'weekend-pairs',
   'dow-chart', 'month-chart',
   'airline-boxplots-container',
-  'timeheat-container',
 ];
 
 // ───── Route palette — index by position in DATA.metadata.routes ────────────

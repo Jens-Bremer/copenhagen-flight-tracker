@@ -20,7 +20,7 @@
     <section class="filters" aria-label="Filters">
       <div class="filters__row">
         <div class="filters__group" id="route-toggle"></div>
-        <div class="filters__group" id="airline-filter"></div>
+        <a href="airlines.html" class="filter-chip filters__view-airline">View by airline →</a>
       </div>
     </section>
 
@@ -94,13 +94,6 @@
       <h2 class="panel__heading">Price spread by airline</h2>
       <p class="panel__subtitle">Distribution of observed prices per airline, one chart per route</p>
       <div id="airline-boxplots-container" class="trends-grid"></div>
-    </section>
-
-    <!-- 8. Time-of-day price heatmap -->
-    <section class="panel" aria-labelledby="timeheat-heading">
-      <h2 class="panel__heading" id="timeheat-heading">Prices by departure time</h2>
-      <p class="panel__subtitle">Cheapest hours to fly, by day of week</p>
-      <div id="timeheat-container" class="timeheat-wrap"></div>
     </section>
 
     <!-- 9. Scraper health dashboard (compact bottom strip) -->
